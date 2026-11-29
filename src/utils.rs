@@ -88,9 +88,9 @@ pub fn prompt_user(msg: &str) -> Result<String, ZkError> {
     }
 }
 
-pub fn get_szettel_dir() -> Result<PathBuf, ZkError> {
+pub fn get_aren_dir() -> Result<PathBuf, ZkError> {
     if let Some(mut path) = env::home_dir() {
-        path.push(".szettel/");
+        path.push(".arengen/");
         match fs::exists(&path) {
             Ok(true) => Ok(path),
             Ok(false) => {

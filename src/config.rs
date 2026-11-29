@@ -45,7 +45,7 @@ impl ZkConfig {
         z.general.highlight = 4;
         z.general.dir = match env::home_dir() {
             Some(mut p) => {
-                p.push(".szettel");
+                p.push(".arengen");
                 p
             },
             None => PathBuf::new()
@@ -53,7 +53,7 @@ impl ZkConfig {
         z
     }
 
-    pub fn get_szk_home(&self) -> &PathBuf {
+    pub fn get_aren_home(&self) -> &PathBuf {
         &self.general.dir
     }
     pub fn get_show_cmds(&self) -> &ZkShowCommands {
@@ -71,7 +71,7 @@ impl ZkConfig {
 }
 
 pub fn get_config() -> Result<ZkConfig, ZkError> {
-    let mut config = utils::get_szettel_dir()?;
+    let mut config = utils::get_aren_dir()?;
     config.push("config.toml");
     match fs::exists(&config) {
         Ok(true) =>  {},
@@ -207,7 +207,7 @@ md = 'glow'
     let tab1 = c1.parse::<Table>().unwrap();
     let conf1 = parse_table(tab1).unwrap();
     let mut home = env::home_dir().unwrap();
-    home.push(".szettel");
+    home.push(".arengen");
     assert_eq!(conf1.show.md, ZkCmd::Cmd(String::from("glow")));
     assert_eq!(conf1.general.editor, ZkCmd::Cmd(String::from("vim")));
     assert_eq!(conf1.general.highlight, 129u8);

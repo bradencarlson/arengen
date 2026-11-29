@@ -29,7 +29,7 @@ fn main() {
     };
 
     let color = config.get_highlight();
-    let base_dir = config.get_szk_home();
+    let base_dir = config.get_aren_home();
     let editor = config.get_editor();
 
     let style = anstyle::Style::new().fg_color(Some(anstyle::Ansi256Color::from(*color).into()));
