@@ -1,8 +1,8 @@
 use clap::{Command, ArgAction, Arg, ArgMatches};
 
 pub fn parse_args() -> ArgMatches {
-    Command::new("szk")
-        .version("0.4.0")
+    Command::new("aren")
+        .version("0.3.0")
         .arg(
             Arg::new("box")
             .required(false)
