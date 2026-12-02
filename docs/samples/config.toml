@@ -1,0 +1,11 @@
+[general]
+editor = 'nvim'
+highlight = 4
+
+[show]
+md = 'glow'
+pdf = 'sioyek'
+
+[prefix]
+md = "    "
+pdf = "pdf "

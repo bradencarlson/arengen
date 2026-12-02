@@ -10,14 +10,22 @@
     </h1>
     <p>
       Arengen is a command line tool for managing a personal knowledge base (a
-      zettelkasten). You can create boxes, add Markdown notes to boxes, and
-      import files into boxes to keep track of other
-      information such as scholarly articles. The user is also encouraged to
-      consider <a href="https://xwmx.github.io/nb/">nb</a>, which was a huge
-      inspiration for this project, and which the author still uses daily.
-      Arengen was created specifically to handle note numbering, which determines the
-      order that they should be printed in. The following short video
-      demonstrates the main features:
+      zettelkasten). The basic object is the Markdown note, which are stored in
+      'boxes' (these are just directories). The <code class="inline">aren</code>
+      command provides the basic operations for managing notes and boxes:
+      creating boxes, adding notes to boxes, and importing files into 
+      boxes to keep track of other information such as scholarly articles. 
+      Of course, the ability to create directories and files is nothing special,
+      but it's how to retrieve that information that counts.
+      Arengen was created specifically to handle numbered notes. A numbered note
+      in one whose name is a period separated sequence of integers, described by
+      a regular expression below. If the user chooses, the numbers of each note
+      can help organize the information contained in the box. For example, a
+      note numbered 1.2.2 could be related to note 1.2, but follow a different
+      line of thought than note 1.2.1. Running the command 
+      <code class="inline">aren</code> will then print out the notes in the
+      current box, displaying notes with similar numbers close to one another. 
+      The following short video demonstrates the main features:
     </p>
     <div class="centered-h" style="margin: 15pt 0pt 15pt 0pt; height: 425px;">
     <video controls><source src="img/demo.mp4" alt="Demo video"></video>
@@ -26,7 +34,8 @@
       Arengen was designed with the idea that with a little help from the user, notes
       should be easy to find later. It is the user's
       responsibility to name their notes and enter an appropriate header which
-      indicates what the note is about. Once a note has been created, this tool will
+      indicates what the note is about. Once a note has been created, 
+      <code class="inline">aren</code> will
       assist the user in finding it later by sorting notes according to the following scheme:
       <ul>
         <li>There are three types of note names:</li>
@@ -76,7 +85,7 @@
       Naturally, over time many notes will be accumulated. Arengen allows for
       listing files whose names match a regular expression; together with a
       little help from the user (naming their notes in a way that makes sense to
-      the user), this is a powerful feature for filtering and finding notes. For
+      them), this is a powerful feature for filtering and finding notes. For
       example, taking the same Rust zettelkasten from above, the user can easily
       see all notes with 'depth' 2 by running the following:
       <div class="centered-h">
@@ -325,7 +334,6 @@
       </p>
     </div>
   </div>
-
 
   </body>
   <div class="footer">
