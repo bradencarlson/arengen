@@ -108,7 +108,6 @@ impl ZkBox {
         let mut file = self.path.clone();
         file.push(name);
         file.add_extension("md");
-        println!("{:?}", file);
         match fs::exists(&file) {
             Ok(true) => {
                 return Err(ZkError::NoteExists);
@@ -150,7 +149,7 @@ impl ZkBox {
         let card = self.find_card(name)?;
         match fs::remove_file(card.get_path()) {
             Ok(()) => {
-                println!("succesfully removed note");
+                error::info("succesfully removed note");
                 Ok(())
             },
             Err(_e) => {
@@ -401,7 +400,7 @@ pub fn add_box(base_dir: &PathBuf, name: &String) -> Result<(), ZkError> {
                 Ok(_) => {
                     vcs::init(&path)?;
                     track(base_dir, name)?;
-                    println!("Created box successfully");
+                    error::info("Created box successfully");
                     Ok(())
                 },
                 Err(_) => Err(ZkError::BoxCreateFail)
@@ -478,7 +477,7 @@ pub fn track(base_dir: &PathBuf, name: &String) -> Result<(), ZkError> {
     };
     match fs::File::create(track_file) {
         Ok(_) => {
-            println!("box successfully tracked");
+            error::info("box successfully tracked");
             Ok(())
         },
         Err(_) => Err(ZkError::TrackFail)
@@ -520,7 +519,6 @@ fn get_list_of_boxes() {
     let base_dir = PathBuf::from("tests");
     let b = get_boxes(&base_dir).expect("Could not get boxes from tests directory");
     assert_eq!(b.len(), 4);
-    println!("{:?}", b);
     assert!(b.contains(
             &ZkBox {
                 path: PathBuf::from("tests/short"),
