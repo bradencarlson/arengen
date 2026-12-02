@@ -472,8 +472,7 @@ pub fn track(base_dir: &PathBuf, name: &String) -> Result<(), ZkError> {
     track_file.push(".track");
     match fs::exists(&track_file) {
         Ok(true) => {
-            println!("box is already tracked");
-            return Ok(());
+            return Err(ZkError::BoxExists);
         },
         _ => {}
     };
