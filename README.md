@@ -8,4 +8,4 @@ of `aren` might look like after taking some notes on the Rust programming
 language:
 ![](./docs/img/rust-zk.svg)
 For more information, please see the 
-[documentation](https://bradencarlson.github.io/SimpleZettel). 
+[documentation](https://bradencarlson.github.io/arengen). 
