@@ -9,7 +9,7 @@ _aren_complete() {
         elif [[ "${cur}" != "" && "--version" =~ "${cur}" ]]; then 
                 COMPREPLY=( $(compgen -W "--version" -- "--version") )
         elif [[ "${prev}" =~ mv|edit|rm|show|ls ]]; then 
-                #_filedir
+                _filedir
                 # TODO
         else
                 COMPREPLY=( $( compgen -W "box use add edit rm show ls config import search mv help" -- "${cur}" ) )
