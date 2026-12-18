@@ -10,6 +10,7 @@ pkgs.mkShellNoCC {
   ];
 
   shellHook = ''
-    alias crf="cargo run --features filetypes"
+    alias crf="cargo run --features filetypes --" && \
+    alias ctf="cargo test --features filetypes"
   '';
 }
