@@ -1,0 +1,12 @@
+digraph {
+        Ext [ label="External Command" ] 
+        MA [ label="Match alias" ]
+        Sub [ label="Substitute value" ]
+        GM [ label="Get matches" ]
+        Start -> Ext
+        Ext -> MA
+        MA -> Sub [label="match found"]
+        Sub -> GM
+        MA -> GM [label=".get_matches_from()"]
+}
+        

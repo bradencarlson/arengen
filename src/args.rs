@@ -11,6 +11,7 @@ pub fn parse_args() -> ArgMatches {
             .action(ArgAction::Set)
             .help("specify a box other than the current one")
         )
+        .allow_external_subcommands(true)
         .subcommand(
             Command::new("box")
                 .about("command for managing boxes")

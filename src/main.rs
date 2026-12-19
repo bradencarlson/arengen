@@ -15,8 +15,6 @@ use crate::boxes::ZkBox;
 
 fn main() {
 
-    let matches = args::parse_args();
-
     let config = match config::get_config() {
         Ok(c) => c,
         Err(ZkError::ConfigNotExists) => {
@@ -27,6 +25,8 @@ fn main() {
             ZkConfig::new()
         }
     };
+
+    let matches = args::parse_args();
 
     let color = config.get_highlight();
     let base_dir = config.get_aren_home();
@@ -280,6 +280,9 @@ fn main() {
                     }
                 }
             }
+        },
+        Some((external, sub_m)) => {
+            println!("{} doesn't look like a valid command.", external);
         },
         _ => {
             if let Some(bx) = bx {
