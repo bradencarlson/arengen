@@ -1,5 +1,6 @@
 use std::env;
 use std::fs;
+use std::collections::HashMap;
 use std::path::PathBuf;
 use std::str::FromStr;
 use toml::Table;
@@ -12,6 +13,7 @@ pub struct ZkConfig {
     general: ZkGenCommands,
     show: ZkShowCommands,
     prefix: ZkPrefixes,
+    aliases: HashMap<String, Vec::<String>>,
 }
 
 #[derive(Debug,Default)]
@@ -67,6 +69,9 @@ impl ZkConfig {
     }
     pub fn get_prefix(&self) -> &ZkPrefixes {
         &self.prefix
+    }
+    pub fn get_aliases(&self) -> &HashMap<String, Vec::<String>> {
+        &self.aliases
     }
 }
 
@@ -136,7 +141,7 @@ fn parse_table(tab: Table) -> Result<ZkConfig, ZkError> {
                 match fs::exists(v) {
                     Ok(true) => {
                         config.general.dir = PathBuf::from(v);
-                    }, 
+                    },
                     Ok(false) => {
                         return Err(ZkError::ConfigHomeDir);
                     },
@@ -155,7 +160,7 @@ fn parse_table(tab: Table) -> Result<ZkConfig, ZkError> {
                 match fs::exists(&home) {
                     Ok(true) => {
                         config.general.dir = PathBuf::from(home);
-                    }, 
+                    },
                     Ok(false) => {
                         return Err(ZkError::ConfigHomeDir);
                     },
@@ -178,8 +183,33 @@ fn parse_table(tab: Table) -> Result<ZkConfig, ZkError> {
             config.prefix.pdf = v.to_string();
         }
     }
+    if let Some(cmd_tab) = tab.get("alias") {
+        if cmd_tab.is_table() {
+            let t = cmd_tab.as_table().expect("failed");
+            for key in t.keys() {
+                if let Some(value) = t.get(key) {
+                    config.aliases.insert(
+                        String::from(key),
+                        to_string_array(value)
+                    );
+                }
+            }
+        }
+    }
 
     Ok(config)
+}
+
+fn to_string_array(v: &toml::Value) -> Vec::<String> {
+    let mut out = Vec::<String>::new();
+    if let Some(array) = v.as_array() {
+        for item in array.iter() {
+            if let Some(s) = item.as_str() {
+                out.push(String::from(s));
+            }
+        }
+    }
+    out
 }
 
 fn clean_value(v: &str) -> &str {
@@ -255,4 +285,29 @@ pdf = 'd '
     assert_eq!(conf2.general.dir, home);
     assert_eq!(conf2.prefix.md, String::from("  "));
     assert_eq!(conf2.prefix.pdf, String::from("d "));
+}
+
+#[test]
+fn aliases() {
+    let c = "
+[alias]
+top = ['aren', 'ls', '^\\d+\\.\\d+$']
+one = ['aren', 'ls', '^1']
+";
+    let tab = c.parse::<Table>().unwrap();
+    let conf = parse_table(tab).unwrap();
+    assert!(conf.aliases.contains_key(&String::from("top")));
+    assert_eq!(conf.aliases.get(&String::from("top")),
+        Some(&vec![
+            String::from("aren"),
+            String::from("ls"),
+            String::from("^\\d+\\.\\d+$")
+    ]));
+    assert!(conf.aliases.contains_key(&String::from("one")));
+    assert_eq!(conf.aliases.get(&String::from("one")),
+        Some(&vec![
+            String::from("aren"),
+            String::from("ls"),
+            String::from("^1")
+    ]));
 }

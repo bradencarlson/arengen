@@ -26,7 +26,19 @@ fn main() {
         }
     };
 
-    let matches = args::parse_args();
+    let mut matches = args::parse_args();
+
+    // Do an initial check to see if any of the aliases matched. If they did, reparse the command
+    // with the substituted value, then continue as normal.
+    if let Some((a, _)) = matches.subcommand()  {
+        for (alias, alias_value) in config.get_aliases().iter() {
+            if ( a == alias ) {
+                let command = args::create_command();
+                matches = command.get_matches_from(alias_value);
+                break;
+            }
+        }
+    }
 
     let color = config.get_highlight();
     let base_dir = config.get_aren_home();
@@ -164,7 +176,7 @@ fn main() {
                             }
                         };
                         println!("{}", card.get_path().display());
-                    } else { 
+                    } else {
                         match bx.show_card(name, config.get_show_cmds(), !sub_m.get_flag("print")) {
                             Ok(_) => {},
                             Err(e) => {
@@ -258,7 +270,7 @@ fn main() {
                                 error::warning(&e.to_string());
                             }
                         };
-                        
+
                     } else {
                         error::warning("failed to parse pattern");
                     }
@@ -284,7 +296,7 @@ fn main() {
         Some((external, sub_m)) => {
             println!("{} doesn't look like a valid command.", external);
         },
-        _ => {
+        None => {
             if let Some(bx) = bx {
                 match bx.list_cards(None, Some(config.get_prefix()), Some(style)) {
                     Ok(_) => {},

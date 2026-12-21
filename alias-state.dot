@@ -1,12 +1,13 @@
 digraph {
-        Ext [ label="External Command" ] 
+        Ext [ label=".subcommand()" ] 
+        Conf [ label = "Load config" ]
         MA [ label="Match alias" ]
         Sub [ label="Substitute value" ]
-        GM [ label="Get matches" ]
-        Start -> Ext
+        H [ label="Handle matches" ]
+        Start -> Conf -> Ext
         Ext -> MA
         MA -> Sub [label="match found"]
-        Sub -> GM
-        MA -> GM [label=".get_matches_from()"]
+        Sub -> H
+        MA -> H [label=".get_matches_from()"]
 }
         
