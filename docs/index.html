@@ -264,8 +264,8 @@
  
   <h2>Configuration</h2>
   <p>
-    The configuration of <code class="inline">aren</code> is still very limited, but will expanded in the
-    future. The config file should be located at 
+    The configuration of <code class="inline">aren</code> is still very limited,
+    but is being worked on. The config file should be located at 
     <code class="inline">~/.arengen/config.toml</code>. The valid tables and keys
     are shown below.
   </p>
@@ -333,6 +333,22 @@
         The string to be shown before a PDF card name. 
       </p>
     </div>
+  </div>
+  <div class="subcommand">alias</div>
+  <div class="subcmd-container">
+    <p class="subcmd-dsc">
+      The user may define their own aliases for commonly used commands. Each
+      key of this table is a defined alias, and its value is the corresponding
+      command to be run by <code class="inline">aren</code>. All values should
+      be an array of strings, each string an individual command line argument.
+      The first string in the array must be 'aren'.
+      For example, the
+      author frequently finds themselves listing the 'top' level cards with the
+      following: <code class="inline">aren ls '^\d+\.\d+$'</code>. It is much
+      easier to define the following alias in the config: 
+      <code class="inline">top = ["aren", "ls" "^\\d+\\.\\d+$"]</code>, and call
+      the corresponding command <code class="inline">aren top</code>.
+    </p>
   </div>
 
   </body>

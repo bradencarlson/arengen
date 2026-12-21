@@ -1,6 +1,6 @@
 use clap::{Command, ArgAction, Arg, ArgMatches};
 
-pub fn parse_args() -> ArgMatches {
+pub fn create_command() -> Command {
     Command::new("aren")
         .version("0.4.0")
         .arg(
@@ -11,6 +11,7 @@ pub fn parse_args() -> ArgMatches {
             .action(ArgAction::Set)
             .help("specify a box other than the current one")
         )
+        .allow_external_subcommands(true)
         .subcommand(
             Command::new("box")
                 .about("command for managing boxes")
@@ -182,5 +183,9 @@ pub fn parse_args() -> ArgMatches {
                 .action(ArgAction::Set)
             )
         )
-        .get_matches()
+}
+
+pub fn parse_args() -> ArgMatches {
+        let c = create_command();
+        c.get_matches()
 }

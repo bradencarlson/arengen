@@ -7,6 +7,8 @@ pkgs.mkShellNoCC {
   packages = with pkgs; [
     rustc
     cargo
+    swayimg
+    graphviz
   ];
 
   shellHook = ''
