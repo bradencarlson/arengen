@@ -2,7 +2,7 @@ use clap::{Command, ArgAction, Arg, ArgMatches};
 
 pub fn create_command() -> Command {
     Command::new("aren")
-        .version("0.4.0")
+        .version("0.5.0")
         .arg(
             Arg::new("box")
             .required(false)

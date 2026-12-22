@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
 
-exec < /dev/tty
-
 V=$1
 
 if [[ -z "$1" ]]; then 
